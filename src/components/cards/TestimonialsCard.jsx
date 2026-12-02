@@ -108,9 +108,7 @@ const Testimonials = () => {
           </h2>
 
           <p className="text-base text-gray-500 mt-3 max-w-2xl mx-auto">
-            Highlight the best of your properties by using the List Category
-            shortcode. You can list categories, types, cities, areas and states
-            of your choice.
+            Our customer reviews
           </p>
         </div>
 

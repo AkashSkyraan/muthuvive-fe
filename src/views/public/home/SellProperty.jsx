@@ -16,8 +16,9 @@ import AnimatedButton from "../../../animations/common/ButtonShine.jsx";
 
 const SellProperty = () => {
   const [plans, setPlans] = useState([]);
-  const [user, setUser] = useState({});
+  // const [user, setUser] = useState({});
   // const [userLoading, setUserLoading] = useState(true);
+  const [checkingUser, setCheckingUser] = useState(false);
 
   const navigate = useNavigate();
 
@@ -68,17 +69,30 @@ const SellProperty = () => {
   //   }
   // }, [user, openLoginModal]);
 
-  const isLoggedIn = user?.id;
+  // const isLoggedIn = user?.id;
 
-  const handleSellProperty = () => {
-    if (!isLoggedIn) {
-      openLoginModal();
-      return;
+  const handleSellProperty = async () => {
+    if (checkingUser) return;
+
+    try {
+      setCheckingUser(true);
+
+      const response = await axiosInstance.get("/user/get-user");
+
+      if (response?.data?.success === 1 && response?.data?.data?.length > 0) {
+        navigate("/sell-property");
+      } else {
+        openLoginModal();
+      }
+    } catch (error) {
+      if (error.response?.status === 401) {
+        openLoginModal();
+      } else {
+        console.error("Get User Error:", error);
+      }
+    } finally {
+      setCheckingUser(false);
     }
-
-    // Continue your sell property flow here
-    // console.log("User can sell property");
-    navigate("/sell-property");
   };
 
   return (

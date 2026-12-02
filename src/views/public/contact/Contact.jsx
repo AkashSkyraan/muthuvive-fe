@@ -125,8 +125,7 @@ const GetInTouch = () => {
               variants={contactFadeUp}
               className="text-base text-gray-500 mt-4 max-w-md"
             >
-              Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit
-              aut fugit,
+              Let's work together to turn your ideas into reality
             </motion.p>
 
             <motion.div

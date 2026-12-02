@@ -7,7 +7,7 @@ const index = () => {
     <div>
       <HeroCard
         title="Contact Us"
-        description="Trusted by industry leaders, built for long-lasting results, and designed to deliver reliable,"
+        description="Let's connect! Reach out to us for enquiries, service details or expert assistance."
       />
       <Contact />
     </div>

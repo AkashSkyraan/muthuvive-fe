@@ -56,14 +56,14 @@ const OurTeam = () => {
         </span>
 
         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-4">
-          Our Construction Workers
+          Our Construction Team
         </h2>
 
-        <p className="text-base text-center text-gray-500 mt-3 max-w-2xl mx-auto">
+        {/* <p className="text-base text-center text-gray-500 mt-3 max-w-2xl mx-auto">
           Highlight the best of your properties by using the List Category
           shortcode. You can list categories, types, cities, areas and states of
           your choice.
-        </p>
+        </p> */}
       </div>
 
       <div className="mt-10 overflow-hidden group">

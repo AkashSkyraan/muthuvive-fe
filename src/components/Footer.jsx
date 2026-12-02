@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "../assets/icons/Logo.png";
 import callIcon from "../assets/icons/call-white.png";
 import mailIcon from "../assets/icons/mail-white.png";
@@ -10,15 +10,17 @@ import images from "../config/Images";
 import icons from "../config/Icons";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAboutUs } from "../context/AboutusContext";
-import { useAuth } from "../context/UserContext";
+// import { useAuth } from "../context/UserContext";
 import { useLoginModal } from "../context/LoginModalContext";
+import axiosInstance from "../api/axios.js";
 
 const Footer = () => {
   const { aboutUs, loading, error } = useAboutUs();
-  const { user } = useAuth();
+  // const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { openLoginModal } = useLoginModal();
+  const [checkingUser, setCheckingUser] = useState(false);
 
   const handleFooterNavigation = (path) => {
     if (location.pathname === path) {
@@ -31,12 +33,28 @@ const Footer = () => {
     }
   };
 
-  const handleSellProperty = () => {
-    if (!user?.id) {
-      openLoginModal();
-      return;
+  const handleSellProperty = async () => {
+    if (checkingUser) return;
+
+    try {
+      setCheckingUser(true);
+
+      const response = await axiosInstance.get("/user/get-user");
+
+      if (response?.data?.success === 1 && response?.data?.data?.length > 0) {
+        navigate("/sell-property");
+      } else {
+        openLoginModal();
+      }
+    } catch (error) {
+      if (error.response?.status === 401) {
+        openLoginModal();
+      } else {
+        console.error("Get User Error:", error);
+      }
+    } finally {
+      setCheckingUser(false);
     }
-    navigate("/sell-property");
   };
   return (
     <div className="w-full bg-[#141B34] overflow-x-clip">
@@ -151,8 +169,7 @@ const Footer = () => {
             </h3>
 
             <p className="text-base text-gray-300 leading-relaxed text-left">
-              Highlight the best of your properties by using the List Category
-              shortcode. You can list categories, types,
+              Buy & Sell properties with Muthvies properties.
             </p>
 
             <div className="flex items-center gap-x-3 mt-5">
@@ -169,7 +186,7 @@ const Footer = () => {
                 />
               </a>
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/muthvivesproperties?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzI"
                 target="blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 flex items-center justify-center bg-white/10 rounded-md"
@@ -181,7 +198,7 @@ const Footer = () => {
                 />
               </a>
               <a
-                href="https://www.facebook.com"
+                href="https://www.facebook.com/p/Muthvives-Properties-61593633357752/"
                 target="blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 flex items-center justify-center bg-white/10 rounded-md"
@@ -192,7 +209,7 @@ const Footer = () => {
                   className="w-9 h-9"
                 />
               </a>
-              <a
+              {/* <a
                 href="https://www.twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -203,7 +220,7 @@ const Footer = () => {
                   alt="twitter"
                   className="w-9 h-9"
                 />
-              </a>
+              </a> */}
             </div>
           </div>
         </div>
